@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Learnify — Learn Without Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container nav-inner">
+    <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <span class="dot"></span> Learnify
+    </div>
+    <div class="nav-links">
+      <a href="#categories">Explore</a>
+      <a href="#courses">Courses</a>
+      <a href="#instructors">Instructors</a>
+      <a href="#testimonials">Reviews</a>
+    </div>
+    <div class="nav-actions" id="navActions">
+      <button class="btn btn-ghost" id="navSignIn" onclick="openModal('login')">Sign In</button>
+      <button class="btn btn-primary" id="navStartFree" onclick="openModal('signup')">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Start Free
+      </button>
+      <button class="btn btn-ghost" id="navMyCourses" style="display:none;" onclick="openDash()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h8"/></svg>
+        My Courses <span id="navBadge" style="background:var(--accent);color:#000;border-radius:999px;font-size:11px;font-weight:700;padding:2px 7px;margin-left:2px;"></span>
+      </button>
+      <div class="nav-user" id="navUser" style="display:none;" onclick="openDash()">
+        <div class="nav-avatar">&#127891;</div>
+        <span style="font-size:13px;font-weight:600;">gyan prakash</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+        <span id="themeIcon">&#127769;</span>
+      </button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#categories" onclick="toggleMobile()">Explore</a>
+  <a href="#courses" onclick="toggleMobile()">Courses</a>
+  <a href="#instructors" onclick="toggleMobile()">Instructors</a>
+  <a href="#testimonials" onclick="toggleMobile()">Reviews</a>
+  <button class="btn btn-primary" onclick="openModal('signup');toggleMobile()">Start for Free</button>
+</div>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow"><span class="tag">&#128640; New Courses Added Weekly</span></div>
+        <h1 class="hero-title"><span class="norm">Master Skills That </span><em>Define</em><span class="norm"> Your </span><span class="gradient-text norm">Future Career</span></h1>
+        <p class="hero-desc">Access 12,000+ expert-led courses across technology, design, business, and more. Learn at your own pace, earn certificates, and unlock new opportunities.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" style="font-size:15px;padding:15px 30px;" onclick="openModal('signup')">Explore Courses <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <button class="btn btn-ghost" style="font-size:15px;padding:15px 24px;" onclick="showToast('Demo coming soon!')">&#9654; Watch Demo</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong><span class="counter" data-target="12000">0</span>+</strong><span>Courses</span></div>
+          <div class="hero-stat"><strong><span class="counter" data-target="480">0</span>k+</strong><span>Students</span></div>
+          <div class="hero-stat"><strong><span class="counter" data-target="1200">0</span>+</strong><span>Instructors</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div style="position:relative;padding:20px;">
+          <div class="hero-card-main">
+            <div class="course-thumb">&#129504;</div>
+            <div class="course-meta"><span class="course-cat">Machine Learning</span><span style="color:#f5c518;font-size:13px;">&#11088; 4.9</span></div>
+            <div class="course-title-card">Deep Learning with Python &amp; TensorFlow</div>
+            <div class="course-instructor"><div class="avatar" style="background:linear-gradient(135deg,#00e5c0,#a855f7)">SM</div><span>by Sara Mitchell</span></div>
+            <div class="progress-bar">
+              <div class="progress-bar-label"><span>Your Progress</span><span>68%</span></div>
+              <div class="progress-track"><div class="progress-fill" id="heroProg"></div></div>
+            </div>
+          </div>
+          <div class="floating-badge fb-1">
+            <div class="fb-icon" style="background:rgba(0,229,192,.12)">&#127891;</div>
+            <div><strong style="font-size:13px;display:block">Certificate Earned!</strong><span style="font-size:11px;color:var(--muted)">Web Dev Pro</span></div>
+          </div>
+          <div class="floating-badge fb-2">
+            <div class="fb-icon" style="background:rgba(168,85,247,.12)">&#128101;</div>
+            <div><strong style="font-size:13px;display:block">24 students</strong><span style="font-size:11px;color:var(--muted)">enrolled today</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="search-section">
+  <div class="container">
+    <div class="search-wrapper" id="searchWrapper">
+      <div class="search-bar">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search courses, skills, instructors, topics..." id="searchInput" autocomplete="off" oninput="handleSearch(this.value)" onkeydown="searchKeydown(event)"/>
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" style="display:none;">&#10005;</button>
+        <button class="btn btn-primary" style="padding:10px 22px;" onclick="doSearch()">Search</button>
+      </div>
+      <div class="search-dropdown" id="searchDropdown" style="display:none;"></div>
+    </div>
+    <div class="search-tags">
+      <span>Popular:</span>
+      <span class="search-tag" onclick="fillSearch('Python')">Python</span>
+      <span class="search-tag" onclick="fillSearch('UI/UX Design')">UI/UX Design</span>
+      <span class="search-tag" onclick="fillSearch('React')">React</span>
+      <span class="search-tag" onclick="fillSearch('Data Science')">Data Science</span>
+      <span class="search-tag" onclick="fillSearch('Machine Learning')">Machine Learning</span>
+      <span class="search-tag" onclick="fillSearch('Figma')">Figma</span>
+    </div>
+    <div class="search-results-banner" id="searchResultsBanner">
+      <span id="searchResultsText" style="font-size:14px;color:var(--muted);"></span>
+      <button onclick="clearSearch()" style="font-size:12px;color:var(--accent);background:none;border:none;cursor:pointer;font-family:var(--font-body);">Clear &#10005;</button>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-label">Browse by Topic</div><h2 class="section-title">Explore <span class="gradient-text">Categories</span></h2></div>
+      <a href="#courses" class="btn btn-ghost">All Categories &#8594;</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterCourses('Development')"><div class="cat-icon">&#128187;</div><div class="cat-name">Development</div><div class="cat-count">3,240 courses</div></div>
+      <div class="cat-card" onclick="filterCourses('Design')"><div class="cat-icon">&#127912;</div><div class="cat-name">Design</div><div class="cat-count">1,890 courses</div></div>
+      <div class="cat-card" onclick="filterCourses('Business')"><div class="cat-icon">&#128200;</div><div class="cat-name">Business</div><div class="cat-count">2,140 courses</div></div>
+      <div class="cat-card" onclick="filterCourses('Data Science')"><div class="cat-icon">&#128300;</div><div class="cat-name">Data Science</div><div class="cat-count">980 courses</div></div>
+      <div class="cat-card" onclick="filterCourses('Marketing')"><div class="cat-icon">&#128227;</div><div class="cat-name">Marketing</div><div class="cat-count">1,340 courses</div></div>
+      <div class="cat-card" onclick="filterCourses('Finance')"><div class="cat-icon">&#128176;</div><div class="cat-name">Finance</div><div class="cat-count">760 courses</div></div>
+      <div class="cat-card" onclick="filterCourses('Photography')"><div class="cat-icon">&#128247;</div><div class="cat-name">Photography</div><div class="cat-count">540 courses</div></div>
+      <div class="cat-card" onclick="filterCourses('Music')"><div class="cat-icon">&#127925;</div><div class="cat-name">Music</div><div class="cat-count">430 courses</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-label">Hand-picked for you</div><h2 class="section-title">Featured <span class="gradient-text">Courses</span></h2></div>
+      <button class="btn btn-ghost" onclick="showToast('Loading all courses...')">View All &#8594;</button>
+    </div>
+    <div class="course-filters">
+      <button class="filter-btn active" onclick="setFilter(this,'All')">All</button>
+      <button class="filter-btn" onclick="setFilter(this,'Development')">Development</button>
+      <button class="filter-btn" onclick="setFilter(this,'Design')">Design</button>
+      <button class="filter-btn" onclick="setFilter(this,'Data Science')">Data Science</button>
+      <button class="filter-btn" onclick="setFilter(this,'Business')">Business</button>
+      <button class="filter-btn" onclick="setFilter(this,'Marketing')">Marketing</button>
+    </div>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="feat-grid">
+      <div class="feat-item"><div class="feat-icon">&#127891;</div><div class="feat-title">Verified Certificates</div><div class="feat-text">Earn industry-recognised certificates to boost your resume and LinkedIn profile.</div></div>
+      <div class="feat-item"><div class="feat-icon">&#128241;</div><div class="feat-title">Learn Anywhere</div><div class="feat-text">Access courses on mobile, tablet or desktop - fully offline-capable too.</div></div>
+      <div class="feat-item"><div class="feat-icon">&#129309;</div><div class="feat-title">Expert Instructors</div><div class="feat-text">All instructors are vetted professionals with real-world industry experience.</div></div>
+      <div class="feat-item"><div class="feat-icon">&#9854;</div><div class="feat-title">Lifetime Access</div><div class="feat-text">Buy once, access forever - including all future updates to course content.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="instructors" id="instructors">
+  <div class="container">
+    <div class="section-header"><div><div class="section-label">Meet the Experts</div><h2 class="section-title">Top <span class="gradient-text">Instructors</span></h2></div></div>
+    <div class="inst-grid">
+      <div class="inst-card" onclick="showToast('Sara Mitchell')"><div class="inst-avatar" style="background:linear-gradient(135deg,#00e5c0,#0d8a70)">&#128105;&#8205;&#128187;</div><div class="inst-name">Sara Mitchell</div><div class="inst-role">ML Engineer @ Google</div><div class="inst-stats"><span><strong>32</strong> Courses</span><span><strong>48k</strong> Students</span></div></div>
+      <div class="inst-card" onclick="showToast('James Okafor')"><div class="inst-avatar" style="background:linear-gradient(135deg,#a855f7,#6d28d9)">&#128104;&#8205;&#127912;</div><div class="inst-name">James Okafor</div><div class="inst-role">Senior UX Designer</div><div class="inst-stats"><span><strong>18</strong> Courses</span><span><strong>31k</strong> Students</span></div></div>
+      <div class="inst-card" onclick="showToast('Priya Sharma')"><div class="inst-avatar" style="background:linear-gradient(135deg,#ff6b35,#c0392b)">&#128105;&#8205;&#128300;</div><div class="inst-name">Priya Sharma</div><div class="inst-role">Data Scientist @ Meta</div><div class="inst-stats"><span><strong>24</strong> Courses</span><span><strong>62k</strong> Students</span></div></div>
+      <div class="inst-card" onclick="showToast('Alex Chen')"><div class="inst-avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">&#128104;&#8205;&#128188;</div><div class="inst-name">Alex Chen</div><div class="inst-role">Full-Stack Developer</div><div class="inst-stats"><span><strong>41</strong> Courses</span><span><strong>87k</strong> Students</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="container" style="margin-bottom:40px;">
+    <div class="section-label">Student Stories</div>
+    <h2 class="section-title">What Our <span class="gradient-text">Students Say</span></h2>
+  </div>
+  <div class="testi-track-wrapper"><div class="testi-track" id="testiTrack"></div></div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="cta-box">
+      <div class="section-label" style="justify-content:center;display:flex;">Limited Time Offer</div>
+      <h2 class="section-title" style="margin-bottom:16px;">Start Learning <span class="gradient-text">Today</span> for Free</h2>
+      <p class="section-sub" style="margin:0 auto 36px;text-align:center;">Join over 480,000 learners who have transformed their careers with Learnify.</p>
+      <div class="newsletter-row">
+        <input class="newsletter-input" type="email" placeholder="Enter your email address..." id="emailInput"/>
+        <button class="btn btn-primary" onclick="subscribeEmail()">Get Started &#8594;</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;">Free 7-day trial &middot; No credit card &middot; Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="dot"></span> Learnify</div>
+        <p>Empowering learners worldwide with world-class education. Start your journey today.</p>
+        <div class="social-links">
+          <div class="social-link" onclick="showToast('Twitter/X')">&#120143;</div>
+          <div class="social-link" onclick="showToast('LinkedIn')">in</div>
+          <div class="social-link" onclick="showToast('Instagram')">ig</div>
+          <div class="social-link" onclick="showToast('YouTube')">&#9654;</div>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="#">Browse Courses</a></li><li><a href="#">Instructors</a></li><li><a href="#">Certifications</a></li><li><a href="#">Pricing</a></li><li><a href="#">Enterprise</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Settings</a></li><li><a href="#">Accessibility</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2025 Learnify. All rights reserved.</span><span>Made with &#128154; for lifelong learners</span></div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="authModal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header"><h3 id="modalTitle">Welcome Back</h3><button class="modal-close" onclick="closeModal()">&#10005;</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="loginTab" onclick="switchTab('login')">Sign In</button>
+      <button class="modal-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div id="loginForm">
+      <div style="background:rgba(0,229,192,.07);border:1px solid rgba(0,229,192,.25);border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.8;">
+        <strong style="color:var(--accent)">Demo Account</strong><br/>
+        <span style="color:var(--muted)">Email: </span><code style="color:var(--text)">student@learnify.com</code><br/>
+        <span style="color:var(--muted)">Password: </span><code style="color:var(--text)">learn123</code>
+      </div>
+      <div class="form-group"><label>Email Address</label><input class="form-input" type="email" id="loginEmail" placeholder="student@learnify.com"/></div>
+      <div class="form-group"><label>Password</label><input class="form-input" type="password" id="loginPassword" placeholder="learn123"/></div>
+      <div id="loginError" style="display:none;color:#ff8080;font-size:13px;margin-bottom:12px;padding:10px 14px;background:rgba(255,107,107,.08);border-radius:8px;border:1px solid rgba(255,107,107,.2);">Incorrect email or password.</div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px;" onclick="submitLogin()">Sign In &#8594;</button>
+      <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:14px;">No account? <a href="#" style="color:var(--accent)" onclick="switchTab('signup');return false;">Sign up free</a></p>
+    </div>
+    <div id="signupForm" style="display:none">
+      <div class="form-group"><label>Full Name</label><input class="form-input" type="text" placeholder="Your full name"/></div>
+      <div class="form-group"><label>Email Address</label><input class="form-input" type="email" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Password</label><input class="form-input" type="password" placeholder="Create a password"/></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="submitSignup()">Create Free Account &#8594;</button>
+      <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:14px;">By signing up you agree to our <a href="#" style="color:var(--accent)">Terms</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="panel-overlay" id="dashPanel" onclick="closeDashOutside(event)">
+  <div class="dash-panel">
+    <div class="dash-header">
+      <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:4px;">Dashboard</div><h3 style="font-family:var(--font-head);font-size:22px;font-weight:900;">My Courses</h3></div>
+      <button class="modal-close" onclick="closeDash()" style="font-size:22px;">&#10005;</button>
+    </div>
+    <div class="dash-user">
+      <div class="dash-avatar">&#127891;</div>
+      <div><strong style="display:block;font-size:15px;font-family:var(--font-head);">Gyan prakash</strong><span style="font-size:12px;color:var(--muted);">student@learnify.com</span></div>
+      <button class="btn btn-ghost" style="margin-left:auto;padding:8px 16px;font-size:12px;" onclick="logOut()">Sign Out</button>
+    </div>
+    <div class="dash-stats-row">
+      <div class="dash-stat-box"><strong id="dashCount">0</strong><span>Enrolled</span></div>
+      <div class="dash-stat-box"><strong id="dashHours">0h</strong><span>Watch time</span></div>
+      <div class="dash-stat-box"><strong id="dashCerts">0</strong><span>Certificates</span></div>
+    </div>
+    <div id="myCoursesList" class="my-courses-list"></div>
+    <div id="myCoursesEmpty" class="my-courses-empty">
+      <div style="font-size:52px;margin-bottom:14px;">&#128218;</div>
+      <strong style="display:block;font-size:16px;margin-bottom:8px;font-family:var(--font-head);">No courses yet</strong>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;">Browse courses and click <strong style="color:var(--accent)">Enroll</strong> to add them here.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg">Done</span></div>
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
